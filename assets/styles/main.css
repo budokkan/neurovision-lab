@@ -1,0 +1,39 @@
+:root {
+    color-scheme: dark;
+}
+
+.stApp {
+    background: radial-gradient(ellipse at 85% 0%, #10263b 0, #0b1220 42%);
+}
+
+.module-card {
+    min-height: 208px;
+    padding: 1.15rem;
+    margin: 0 0 1rem;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(17, 36, 56, 0.96), rgba(13, 24, 39, 0.96));
+}
+
+.module-number {
+    color: #38bdf8;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.module-card h3 {
+    margin: 0.45rem 0;
+    font-size: 1.08rem;
+}
+
+.module-card p {
+    min-height: 3rem;
+    color: #bdcbd9;
+    font-size: 0.9rem;
+}
+
+.module-status {
+    color: #67e8f9;
+    font-size: 0.78rem;
+}
