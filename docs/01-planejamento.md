@@ -12,9 +12,10 @@ serviços pagos.
 
 Etapa 05 entregou a estrutura, interface inicial, navegação, documentação e
 testes de fundação. Etapa 06 implementou o módulo 01 com análise determinística
-de imagens. A Etapa 07 implementa o módulo 02, com convolução, filtros,
-padding/stride, detecção de bordas e mapas de características. Os módulos 03–06
-seguem em desenvolvimento.
+de imagens. A Etapa 07 implementou o módulo 02, com convolução, filtros,
+padding/stride, detecção de bordas e mapas de características. A Etapa 08
+implementou classificação com MobileNetV3 Small e pesos pré-treinados oficiais
+ImageNet-1K em CPU. Os módulos 04–06 seguem em desenvolvimento.
 
 ## Módulos previstos
 

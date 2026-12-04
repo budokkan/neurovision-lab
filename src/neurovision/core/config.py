@@ -35,6 +35,7 @@ MODULES = (
         3,
         "Classificação de imagens com IA",
         "Como modelos atribuem categorias a imagens.",
+        status="Implementado",
     ),
     ModuleInfo(
         4, "Detecção de objetos", "Como localizar e identificar objetos em uma imagem."

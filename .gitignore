@@ -21,6 +21,7 @@ htmlcov/
 models/*
 !models/.gitkeep
 data/
+.cache/
 
 # Editor and operating system files
 .vscode/

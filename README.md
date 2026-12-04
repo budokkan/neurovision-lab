@@ -28,6 +28,7 @@ Prazo acadêmico previsto: **07/12/2026**.
 - NumPy
 - Pillow
 - OpenCV headless
+- PyTorch e Torchvision com wheels CPU
 - uv para dependências e lockfile
 - Pytest e Ruff para desenvolvimento
 
@@ -37,14 +38,16 @@ Prazo acadêmico previsto: **07/12/2026**.
 | --- | --- | --- |
 | 01 | Representação digital de imagens e pixels | Implementado |
 | 02 | Convolução e filtros de imagens | Implementado |
-| 03 | Classificação de imagens com IA | Em desenvolvimento |
+| 03 | Classificação de imagens com IA | Implementado |
 | 04 | Detecção de objetos | Em desenvolvimento |
 | 05 | Segmentação de imagens | Em desenvolvimento |
 | 06 | Super-resolução de imagens | Em desenvolvimento |
 
-Os módulos 03–06 permanecem em desenvolvimento. Os módulos 01 e 02 incluem
+Os módulos 04–06 permanecem em desenvolvimento. Os módulos 01 e 02 incluem
 demonstrações determinísticas de pixels, canais, matrizes, histogramas,
-quantização, convolução e filtros; não utilizam modelos treinados.
+quantização, convolução e filtros. O módulo 03 executa MobileNetV3 Small
+pré-treinado em ImageNet-1K localmente em CPU; o NeuroVision Lab não treinou
+esse modelo.
 
 ## Estrutura
 
@@ -64,12 +67,16 @@ quantização, convolução e filtros; não utilizam modelos treinados.
 
 ## Instalação
 
-Requer Python 3.12 e `uv`. Na raiz do repositório, instale as dependências
-travadas no `uv.lock`:
+Requer Python 3.12 e uv. Na raiz do repositório, instale as dependências
+travadas no lockfile. Torch e Torchvision vêm do índice oficial de wheels CPU:
 
 ```bash
 uv sync
+uv run python scripts/download_models.py
 ```
+
+O download de pesos é feito uma vez (aprox. 9,8 MB) e fica no cache local
+ignorado pelo Git. Depois, a classificação funciona sem rede.
 
 O projeto declara dependências de execução e um grupo `dev` separado para Pytest
 e Ruff. O ambiente local `.venv` não é versionado.
@@ -97,6 +104,7 @@ uv run pytest -v
 - [Configuração do ambiente](docs/03-configuracao-ambiente.md)
 - [Representação digital de imagens e pixels](docs/04-representacao-digital-imagens.md)
 - [Convolução e filtros de imagens](docs/05-convolucao-filtros.md)
+- [Classificação de imagens com IA](docs/06-classificacao-imagens.md)
 
 ## Licença
 

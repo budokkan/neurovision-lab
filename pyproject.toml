@@ -15,7 +15,18 @@ dependencies = [
     "opencv-python-headless>=4.10,<5",
     "Pillow>=11,<13",
     "streamlit>=1.41,<2",
+    "torch>=2.14.1,<2.15",
+    "torchvision>=0.29.2,<0.30",
 ]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
 
 [dependency-groups]
 dev = [
@@ -30,6 +41,7 @@ packages = ["src/neurovision"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-ra"
+markers = ["integration: usa os pesos oficiais MobileNetV3 já baixados"]
 
 [tool.ruff]
 line-length = 88

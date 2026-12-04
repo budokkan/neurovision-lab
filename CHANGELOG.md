@@ -1,5 +1,15 @@
 # Changelog
 
+## Etapa 08 — 2026-12-04
+
+- Classificação local em CPU com MobileNetV3 Small e pesos oficiais
+  ImageNet-1K V1, carregados sob demanda e cacheados.
+- Pré-processamento Torchvision, visualização de tensores, logits, Softmax,
+  Top-1/Top-5, métricas temporais e seção educacional de CNN.
+- Dependências CPU explicitamente roteadas pelo uv; script para baixar pesos
+  verificados e executar offline.
+- Testes unitários e de integração com inferência real dos pesos oficiais.
+
 ## Etapa 07 — 2026-12-04
 
 - Módulo 02 interativo para convolução matemática e correlação cruzada, editor

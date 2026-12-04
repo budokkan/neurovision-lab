@@ -16,10 +16,14 @@ Na raiz do repositório:
 
 ```bash
 uv sync
+uv run python scripts/download_models.py
 uv run streamlit run app.py
 ```
 
-O Streamlit informa no terminal o endereço local para abrir no navegador.
+O Streamlit informa no terminal o endereço local para abrir no navegador. O
+download do modelo é necessário uma vez para a primeira classificação; os pesos
+ficam em .cache/torch/checkpoints, ignorado pelo Git. Com dependências e pesos
+já instalados, a classificação funciona offline.
 
 ## Verificações
 
