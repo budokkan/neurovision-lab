@@ -4,8 +4,13 @@
 
 - `app.py`: ponto de entrada para o Streamlit.
 - `src/neurovision/core`: configuração e metadados compartilhados.
-- `src/neurovision/modules`: espaço para páginas e futuras implementações didáticas.
-- `src/neurovision/services`: espaço reservado para serviços comuns.
+- `src/neurovision/core/image_processing.py`: operações NumPy puras e
+  determinísticas para pixels, canais, cinza, regiões, histogramas e quantização.
+- `src/neurovision/modules/image_representation.py`: interface Streamlit do módulo 01.
+- `src/neurovision/services/image_loader.py`: validação, orientação EXIF e
+  normalização de imagens carregadas ou de demonstração.
+- `src/neurovision/modules`: páginas e futuras implementações didáticas.
+- `src/neurovision/services`: serviços comuns de entrada e preparação de dados.
 - `src/neurovision/ui`: composição da interface e navegação.
 - `assets/styles`: estilos visuais locais.
 - `tests`: verificações automatizadas da fundação do projeto.
@@ -23,3 +28,8 @@
   grupo de desenvolvimento.
 - O tema usa a configuração nativa do Streamlit e CSS local para os cards.
 - Não há pesos de modelos ou integrações externas nesta etapa.
+- Uploads são decodificados em memória e limitados a 12 MiB, 8 milhões de pixels
+  e 8192 pixels por dimensão. Não há cache persistente de imagens.
+- Imagens com transparência são compostas sobre branco; a orientação EXIF é
+  aplicada, e imagens animadas usam o primeiro quadro.
+- Operações e conversões mantêm explicitamente a ordem RGB usada por Pillow.

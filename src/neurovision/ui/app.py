@@ -13,6 +13,7 @@ from neurovision.core.config import (
     ModuleInfo,
     module_page_label,
 )
+from neurovision.modules import image_representation
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 STYLESHEET = PROJECT_ROOT / "assets" / "styles" / "main.css"
@@ -71,9 +72,9 @@ def render_home() -> None:
     st.subheader("Sobre o projeto")
     st.write(
         "O objetivo acadêmico é demonstrar, de forma acessível, como técnicas "
-        "de computação gráfica, visão computacional e IA se relacionam. "
-        "Os módulos estão em desenvolvimento e suas páginas descrevem os temas "
-        "previstos; ainda não executam algoritmos."
+        "de computação gráfica, visão computacional e IA se relacionam. O módulo "
+        "01 já permite explorar pixels e propriedades de imagens; os demais módulos "
+        "continuam em desenvolvimento."
     )
     st.markdown(
         "**Tecnologias iniciais:** Python 3.12, Streamlit, NumPy, Pillow e OpenCV."
@@ -102,6 +103,9 @@ def main() -> None:
 
     for module in MODULES:
         if selection == module_page_label(module):
+            if module.number == 1:
+                image_representation.render()
+                return
             render_module_page(module)
             return
 

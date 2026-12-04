@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from streamlit.testing.v1 import AppTest
+
 from neurovision import __version__
 from neurovision.core.config import MODULES, module_page_label
 from neurovision.ui import app
@@ -22,6 +24,8 @@ def test_navigation_has_six_distinct_module_pages() -> None:
     assert len(set(labels)) == 6
     assert labels[0].startswith("01 ·")
     assert labels[-1].startswith("06 ·")
+    assert MODULES[0].status == "Implementado"
+    assert all(module.status == "Em desenvolvimento" for module in MODULES[1:])
 
 
 def test_project_structure_and_streamlit_configuration_exist() -> None:
@@ -50,3 +54,18 @@ def test_application_configuration_declares_python_312() -> None:
     project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'requires-python = ">=3.12,<3.13"' in project
     assert (ROOT / ".streamlit/config.toml").is_file()
+
+
+def test_streamlit_home_and_module_one_render_without_exceptions() -> None:
+    """Home e o módulo 01 devem renderizar e expor a navegação prevista."""
+    app_test = AppTest.from_file(str(ROOT / "app.py")).run()
+    assert not app_test.exception
+    assert len(app_test.radio) == 1
+    assert app_test.radio[0].value == "Início"
+
+    app_test.radio[0].set_value("01 · Representação digital de imagens e pixels")
+    app_test.run(timeout=15)
+
+    assert not app_test.exception
+    assert len(app_test.tabs) == 8
+    assert "O que é uma imagem digital?" in [item.value for item in app_test.subheader]

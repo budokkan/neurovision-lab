@@ -10,7 +10,8 @@ Federal (UnDF).
 Apresentar conceitos matemáticos, processamento de imagens e aplicações de IA em
 uma interface acessível, com execução planejada em CPU e sem serviços pagos.
 Nesta etapa, a aplicação entrega a arquitetura e a navegação; os algoritmos ainda
-não foram implementados.
+estão sendo implementados gradualmente. O módulo 01, de representação digital
+de imagens e pixels, está disponível para exploração interativa.
 
 ## Equipe
 
@@ -35,15 +36,16 @@ Prazo acadêmico previsto: **07/12/2026**.
 
 | Módulo | Tema | Status |
 | --- | --- | --- |
-| 01 | Representação digital de imagens e pixels | Em desenvolvimento |
+| 01 | Representação digital de imagens e pixels | Implementado |
 | 02 | Convolução e filtros de imagens | Em desenvolvimento |
 | 03 | Classificação de imagens com IA | Em desenvolvimento |
 | 04 | Detecção de objetos | Em desenvolvimento |
 | 05 | Segmentação de imagens | Em desenvolvimento |
 | 06 | Super-resolução de imagens | Em desenvolvimento |
 
-As páginas atuais descrevem os temas previstos e não simulam demonstrações que
-ainda não existem.
+Os módulos 02–06 permanecem em desenvolvimento. O módulo 01 inclui demonstrações
+determinísticas de pixels, canais, escala de cinza, matrizes, histogramas e
+quantização; não utiliza modelos treinados.
 
 ## Estrutura
 
@@ -94,6 +96,7 @@ uv run pytest -v
 - [Planejamento](docs/01-planejamento.md)
 - [Arquitetura](docs/02-arquitetura.md)
 - [Configuração do ambiente](docs/03-configuracao-ambiente.md)
+- [Representação digital de imagens e pixels](docs/04-representacao-digital-imagens.md)
 
 ## Licença
 

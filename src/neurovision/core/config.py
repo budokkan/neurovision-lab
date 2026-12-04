@@ -23,6 +23,7 @@ MODULES = (
         1,
         "Representação digital de imagens e pixels",
         "Como imagens são representadas por pixels e valores digitais.",
+        status="Implementado",
     ),
     ModuleInfo(
         2,

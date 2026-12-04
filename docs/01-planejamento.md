@@ -10,9 +10,9 @@ serviços pagos.
 
 ## Escopo por etapas
 
-Esta etapa entrega a estrutura, a interface inicial, navegação, documentação e
-testes de fundação. As seis páginas apresentam somente seus temas e o status
-“Em desenvolvimento”. Algoritmos serão implementados em etapas posteriores.
+Etapa 05 entregou a estrutura, interface inicial, navegação, documentação e
+testes de fundação. Etapa 06 implementa o módulo 01 com análise determinística
+de imagens. Os módulos 02–06 seguem em desenvolvimento.
 
 ## Módulos previstos
 
