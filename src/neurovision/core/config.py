@@ -29,6 +29,7 @@ MODULES = (
         2,
         "Convolução e filtros de imagens",
         "Como operações locais transformam imagens digitais.",
+        status="Implementado",
     ),
     ModuleInfo(
         3,

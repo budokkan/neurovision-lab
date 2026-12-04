@@ -13,7 +13,7 @@ from neurovision.core.config import (
     ModuleInfo,
     module_page_label,
 )
-from neurovision.modules import image_representation
+from neurovision.modules import image_convolution, image_representation
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 STYLESHEET = PROJECT_ROOT / "assets" / "styles" / "main.css"
@@ -73,7 +73,8 @@ def render_home() -> None:
     st.write(
         "O objetivo acadêmico é demonstrar, de forma acessível, como técnicas "
         "de computação gráfica, visão computacional e IA se relacionam. O módulo "
-        "01 já permite explorar pixels e propriedades de imagens; os demais módulos "
+        "01 permite explorar pixels e propriedades de imagens; 02 demonstra "
+        "convolução, filtros e mapas de características. Os módulos 03–06 "
         "continuam em desenvolvimento."
     )
     st.markdown(
@@ -105,6 +106,9 @@ def main() -> None:
         if selection == module_page_label(module):
             if module.number == 1:
                 image_representation.render()
+                return
+            if module.number == 2:
+                image_convolution.render()
                 return
             render_module_page(module)
             return

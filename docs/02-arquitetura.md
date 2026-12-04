@@ -6,7 +6,10 @@
 - `src/neurovision/core`: configuração e metadados compartilhados.
 - `src/neurovision/core/image_processing.py`: operações NumPy puras e
   determinísticas para pixels, canais, cinza, regiões, histogramas e quantização.
+- `src/neurovision/core/convolution.py`: validação, convolução e correlação,
+  padding, stride, filtros, visualização de respostas, gradiente e ReLU.
 - `src/neurovision/modules/image_representation.py`: interface Streamlit do módulo 01.
+- `src/neurovision/modules/image_convolution.py`: interface Streamlit do módulo 02.
 - `src/neurovision/services/image_loader.py`: validação, orientação EXIF e
   normalização de imagens carregadas ou de demonstração.
 - `src/neurovision/modules`: páginas e futuras implementações didáticas.
@@ -33,3 +36,9 @@
 - Imagens com transparência são compostas sobre branco; a orientação EXIF é
   aplicada, e imagens animadas usam o primeiro quadro.
 - Operações e conversões mantêm explicitamente a ordem RGB usada por Pillow.
+- Convolução usa `cv2.filter2D` em float64; a implementação de referência usa
+  loops explícitos em matrizes pequenas e é limitada a 1 milhão de operações.
+- Kernels aceitos são quadrados de tamanho 3 ou 5. A dimensão de saída é
+  calculada por eixo com `floor((N + 2P - K) / S) + 1`; padding não é assimétrico.
+- O caminho otimizado não cria uma matriz de janelas (im2col) intermediária; o
+  stride é aplicado ao amostrar os centros da resposta filtrada.

@@ -1,5 +1,15 @@
 # Changelog
 
+## Etapa 07 — 2026-12-04
+
+- Módulo 02 interativo para convolução matemática e correlação cruzada, editor
+  3 × 3/5 × 5, sete filtros clássicos e demonstração passo a passo.
+- Padding zero, replicação e reflexão, stride 1–3, detecção Sobel e mapas de
+  características com opção ReLU.
+- Núcleo float64 com implementação didática e caminho otimizado OpenCV; testes
+  numéricos, de regressão do módulo 01 e renderização Streamlit.
+- Documentação matemática e arquitetural da etapa 07.
+
 ## Próxima versão — 2026-12-04
 
 - Módulo 01 interativo para representar e analisar pixels RGB.

@@ -8,10 +8,9 @@ Federal (UnDF).
 ## Objetivos
 
 Apresentar conceitos matemáticos, processamento de imagens e aplicações de IA em
-uma interface acessível, com execução planejada em CPU e sem serviços pagos.
-Nesta etapa, a aplicação entrega a arquitetura e a navegação; os algoritmos ainda
-estão sendo implementados gradualmente. O módulo 01, de representação digital
-de imagens e pixels, está disponível para exploração interativa.
+uma interface acessível, com execução em CPU e sem serviços pagos. Os módulos
+01 (representação digital de imagens e pixels) e 02 (convolução e filtros) estão
+disponíveis para exploração interativa.
 
 ## Equipe
 
@@ -37,15 +36,15 @@ Prazo acadêmico previsto: **07/12/2026**.
 | Módulo | Tema | Status |
 | --- | --- | --- |
 | 01 | Representação digital de imagens e pixels | Implementado |
-| 02 | Convolução e filtros de imagens | Em desenvolvimento |
+| 02 | Convolução e filtros de imagens | Implementado |
 | 03 | Classificação de imagens com IA | Em desenvolvimento |
 | 04 | Detecção de objetos | Em desenvolvimento |
 | 05 | Segmentação de imagens | Em desenvolvimento |
 | 06 | Super-resolução de imagens | Em desenvolvimento |
 
-Os módulos 02–06 permanecem em desenvolvimento. O módulo 01 inclui demonstrações
-determinísticas de pixels, canais, escala de cinza, matrizes, histogramas e
-quantização; não utiliza modelos treinados.
+Os módulos 03–06 permanecem em desenvolvimento. Os módulos 01 e 02 incluem
+demonstrações determinísticas de pixels, canais, matrizes, histogramas,
+quantização, convolução e filtros; não utilizam modelos treinados.
 
 ## Estrutura
 
@@ -97,6 +96,7 @@ uv run pytest -v
 - [Arquitetura](docs/02-arquitetura.md)
 - [Configuração do ambiente](docs/03-configuracao-ambiente.md)
 - [Representação digital de imagens e pixels](docs/04-representacao-digital-imagens.md)
+- [Convolução e filtros de imagens](docs/05-convolucao-filtros.md)
 
 ## Licença
 

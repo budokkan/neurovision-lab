@@ -11,8 +11,10 @@ serviços pagos.
 ## Escopo por etapas
 
 Etapa 05 entregou a estrutura, interface inicial, navegação, documentação e
-testes de fundação. Etapa 06 implementa o módulo 01 com análise determinística
-de imagens. Os módulos 02–06 seguem em desenvolvimento.
+testes de fundação. Etapa 06 implementou o módulo 01 com análise determinística
+de imagens. A Etapa 07 implementa o módulo 02, com convolução, filtros,
+padding/stride, detecção de bordas e mapas de características. Os módulos 03–06
+seguem em desenvolvimento.
 
 ## Módulos previstos
 

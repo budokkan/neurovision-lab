@@ -25,7 +25,8 @@ def test_navigation_has_six_distinct_module_pages() -> None:
     assert labels[0].startswith("01 ·")
     assert labels[-1].startswith("06 ·")
     assert MODULES[0].status == "Implementado"
-    assert all(module.status == "Em desenvolvimento" for module in MODULES[1:])
+    assert MODULES[1].status == "Implementado"
+    assert all(module.status == "Em desenvolvimento" for module in MODULES[2:])
 
 
 def test_project_structure_and_streamlit_configuration_exist() -> None:
