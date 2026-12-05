@@ -1,5 +1,16 @@
 # Changelog
 
+## Etapa 10 — 2026-12-05
+
+- Módulo 05 de segmentação semântica local em CPU com LR-ASPP MobileNetV3 Large
+  e pesos oficiais COCO_WITH_VOC_LABELS_V1, carregados sob demanda.
+- Máscaras por pixel, estatísticas, composição alfa, remoção/substituição de
+  fundo, desfoque seletivo e exports PNG/CSV/JSON em memória.
+- Script de preparação offline estendido; testes de operações puras e integração
+  com inferência positiva na fotografia licenciada existente.
+- Validação final: 113 testes aprovados sem skips; Ruff, formatação e diff-check
+  sem erros; máscara real preserva dog na imagem licenciada.
+
 ## Etapa 09 — 2026-12-04
 
 - Módulo 04 de detecção local em CPU com pesos oficiais SSDLite320

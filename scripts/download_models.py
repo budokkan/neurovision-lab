@@ -1,4 +1,4 @@
-"""Prepara os pesos oficiais de classificação e/ou detecção para uso offline."""
+"""Prepara os pesos oficiais de classificação, detecção e segmentação."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 
 from neurovision.services.classification_model import TORCH_HOME, _model_symbols
 from neurovision.services.detection_model import _detector_symbols
+from neurovision.services.segmentation_model import _segmentation_symbols
 
 
 def _download_classification() -> None:
@@ -20,6 +21,16 @@ def _download_detection() -> None:
     torch, weight_enum, _factory = _detector_symbols()
     weights = weight_enum.COCO_V1
     _fetch_weights(torch, weights, "Detecção · SSDLite320 MobileNetV3 Large · COCO")
+
+
+def _download_segmentation() -> None:
+    torch, weight_enum, _factory = _segmentation_symbols()
+    weights = weight_enum.COCO_WITH_VOC_LABELS_V1
+    _fetch_weights(
+        torch,
+        weights,
+        "Segmentação · LR-ASPP MobileNetV3 Large · COCO com rótulos VOC",
+    )
 
 
 def _fetch_weights(torch: object, weights: object, description: str) -> None:
@@ -49,7 +60,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--model",
-        choices=("all", "classification", "detection"),
+        choices=("all", "classification", "detection", "segmentation"),
         default="all",
         help="Modelos a preparar (padrão: all).",
     )
@@ -58,6 +69,8 @@ def main() -> None:
         _download_classification()
     if args.model in {"all", "detection"}:
         _download_detection()
+    if args.model in {"all", "segmentation"}:
+        _download_segmentation()
 
 
 if __name__ == "__main__":

@@ -16,8 +16,9 @@ de imagens. A Etapa 07 implementou o módulo 02, com convolução, filtros,
 padding/stride, detecção de bordas e mapas de características. A Etapa 08
 implementou classificação com MobileNetV3 Small e pesos pré-treinados oficiais
 ImageNet-1K em CPU. A Etapa 09 implementou o módulo 04 com SSDLite320
-MobileNetV3 Large e pesos COCO_V1 oficiais em CPU. Os módulos 05–06 seguem
-em desenvolvimento.
+MobileNetV3 Large e pesos COCO_V1 oficiais em CPU. A Etapa 10 implementou o
+módulo 05 com LR-ASPP MobileNetV3 Large e pesos COCO_WITH_VOC_LABELS_V1 em CPU;
+o módulo 06 segue em desenvolvimento.
 
 ## Módulos previstos
 

@@ -18,6 +18,7 @@ from neurovision.modules import (
     image_convolution,
     image_detection,
     image_representation,
+    image_segmentation,
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -79,8 +80,9 @@ def render_home() -> None:
         "O objetivo acadêmico é demonstrar, de forma acessível, como técnicas "
         "de computação gráfica, visão computacional e IA se relacionam. O módulo "
         "01 explora pixels, 02 demonstra convolução e filtros, e 03 usa um "
-        "modelo pré-treinado para classificar imagens e o módulo 04 localiza "
-        "objetos com SSDLite. Os módulos 05 e 06 continuam em desenvolvimento."
+        "modelo pré-treinado para classificar imagens, 04 localiza objetos com "
+        "SSDLite e 05 classifica pixels com LR-ASPP. O módulo 06 segue em "
+        "desenvolvimento."
     )
     st.markdown(
         "**Tecnologias iniciais:** Python 3.12, Streamlit, NumPy, Pillow e OpenCV."
@@ -120,6 +122,9 @@ def main() -> None:
                 return
             if module.number == 4:
                 image_detection.render()
+                return
+            if module.number == 5:
+                image_segmentation.render()
                 return
             render_module_page(module)
             return

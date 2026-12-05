@@ -9,8 +9,8 @@ Federal (UnDF).
 
 Apresentar conceitos matemáticos, processamento de imagens e aplicações de IA em
 uma interface acessível, com execução em CPU e sem serviços pagos. Os módulos
-os módulos 01 (pixels), 02 (convolução e filtros), 03 (classificação) e 04
-(detecção) estão disponíveis para exploração interativa.
+01 (pixels), 02 (convolução e filtros), 03 (classificação), 04
+(detecção) e 05 (segmentação) estão disponíveis para exploração interativa.
 
 ## Equipe
 
@@ -40,14 +40,16 @@ Prazo acadêmico previsto: **07/12/2026**.
 | 02 | Convolução e filtros de imagens | Implementado |
 | 03 | Classificação de imagens com IA | Implementado |
 | 04 | Detecção de objetos | Implementado |
-| 05 | Segmentação de imagens | Em desenvolvimento |
+| 05 | Segmentação de imagens | Implementado |
 | 06 | Super-resolução de imagens | Em desenvolvimento |
 
-Os módulos 05–06 permanecem em desenvolvimento. Os módulos 01 e 02 incluem
+O módulo 06 permanece em desenvolvimento. Os módulos 01 e 02 incluem
 demonstrações determinísticas de pixels, canais, matrizes, histogramas,
 quantização, convolução e filtros. O módulo 03 executa MobileNetV3 Small
 pré-treinado em ImageNet-1K e o 04 usa SSDLite320 MobileNetV3 Large pré-treinado
-em COCO, ambos localmente em CPU. O NeuroVision Lab não treinou esses modelos.
+em COCO. O módulo 05 usa LR-ASPP MobileNetV3 Large, treinado em um subconjunto
+do COCO com as 20 categorias do Pascal VOC. Os três modelos executam localmente
+em CPU; o NeuroVision Lab não os treinou.
 
 ## Estrutura
 
@@ -75,10 +77,10 @@ uv sync
 uv run python scripts/download_models.py
 ```
 
-O script baixa por padrão os pesos dos módulos 03 e 04 (aprox. 23,2 MB no total)
-e os coloca no cache local ignorado pelo Git. Depois disso, classificação e
-detecção funcionam sem rede. Para preparar apenas um modelo, use
-`--model classification` ou `--model detection`.
+O script baixa por padrão os pesos dos módulos 03, 04 e 05 (aprox. 35,7 MB no
+total) e os coloca no cache local ignorado pelo Git. Depois disso, classificação,
+detecção e segmentação funcionam sem rede. Para preparar um só modelo, use
+`--model classification`, `--model detection` ou `--model segmentation`.
 
 O projeto declara dependências de execução e um grupo `dev` separado para Pytest
 e Ruff. O ambiente local `.venv` não é versionado.
@@ -108,6 +110,7 @@ uv run pytest -v
 - [Convolução e filtros de imagens](docs/05-convolucao-filtros.md)
 - [Classificação de imagens com IA](docs/06-classificacao-imagens.md)
 - [Detecção de objetos com IA](docs/07-deteccao-objetos.md)
+- [Segmentação de imagens com IA](docs/08-segmentacao-imagens.md)
 
 ## Licença
 

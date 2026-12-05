@@ -46,7 +46,8 @@ MODULES = (
     ModuleInfo(
         5,
         "Segmentação de imagens",
-        "Como separar uma imagem em regiões ou classes de pixels.",
+        "Como classificar pixels e usar máscaras em composições gráficas.",
+        status="Implementado",
     ),
     ModuleInfo(
         6, "Super-resolução de imagens", "Como estimar detalhes ao ampliar uma imagem."

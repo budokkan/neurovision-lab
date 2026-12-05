@@ -14,16 +14,24 @@
   didático por classe ou independente de classe.
 - `src/neurovision/core/object_detection.py`: transform do detector, validação de
   saídas reais, filtros de visualização, estatísticas e exportação PNG/CSV/JSON.
+- `src/neurovision/core/segmentation.py`: pré-processamento, inferência,
+  argmax, máscaras categóricas, estatísticas, métricas sintéticas e exportação.
+- `src/neurovision/core/image_compositing.py`: composição alfa, remoção e troca
+  de fundo, geração de fundos locais, quadriculado e desfoque seletivo.
 - `src/neurovision/modules/image_representation.py`: interface Streamlit do módulo 01.
 - `src/neurovision/modules/image_convolution.py`: interface Streamlit do módulo 02.
 - `src/neurovision/modules/image_classification.py`: interface do módulo 03.
 - `src/neurovision/modules/image_detection.py`: interface didática e detecção
   interativa do módulo 04.
+- `src/neurovision/modules/image_segmentation.py`: interface didática de
+  segmentação, máscaras semânticas e composição gráfica do módulo 05.
 - `src/neurovision/services/classification_model.py`: carregamento/cache do
   MobileNetV3 Small e metadados dos pesos oficiais.
 - `src/neurovision/services/detection_model.py`: carregamento independente/cache
   do SSDLite320 MobileNetV3 Large e metadados oficiais COCO.
-- `scripts/download_models.py`: preparação offline do checkpoint verificado.
+- `src/neurovision/services/segmentation_model.py`: carregamento/cache separado
+  do LR-ASPP MobileNetV3 Large e pesos oficiais com rótulos Pascal VOC.
+- `scripts/download_models.py`: preparação offline dos checkpoints verificados.
 - `src/neurovision/services/image_loader.py`: validação, orientação EXIF e
   normalização de imagens carregadas ou de demonstração.
 - `src/neurovision/modules`: páginas e futuras implementações didáticas.
@@ -55,6 +63,14 @@
   usa verificação de hash fornecida pelo Torch Hub.
 - Classificador e detector têm caches de recursos independentes, pesos e enums
   próprios; nenhum modelo é construído durante a inicialização da aplicação.
+- O segmentador tem carregamento e cache de recurso independentes. O transform
+  oficial produz tensor normalizado; por segurança de memória, seu maior lado é
+  limitado a 1600 px após o transform, e os IDs categóricos voltam ao tamanho
+  original com vizinho mais próximo.
+- As máscaras semânticas e os tempos ficam no estado da sessão; os controles de
+  visualização não repetem inferência. PNG, CSV e JSON são gerados em memória.
+- Composição de fundo, máscara alfa e desfoque são operações locais determinísticas
+  sobre as classes previstas; não substituem image matting nem são novas inferências.
 - A entrada do detector usa `weights.transforms()` em [0, 1]; normalização e
   resize de aspecto preservado são feitos dentro do modelo. O modelo reescala as
   caixas de saída para dimensões originais; a interface não transforma coordenadas

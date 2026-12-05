@@ -213,13 +213,13 @@ def test_didactic_calculation_has_operation_limit() -> None:
     assert MAX_DIDACTIC_OPERATIONS == 1_000_000
 
 
-def test_navigation_marks_modules_one_to_four_as_implemented() -> None:
+def test_navigation_marks_modules_one_to_five_as_implemented() -> None:
     assert [module.status for module in MODULES] == [
         "Implementado",
         "Implementado",
         "Implementado",
         "Implementado",
-        "Em desenvolvimento",
+        "Implementado",
         "Em desenvolvimento",
     ]
 
