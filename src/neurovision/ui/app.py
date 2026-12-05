@@ -16,6 +16,7 @@ from neurovision.core.config import (
 from neurovision.modules import (
     image_classification,
     image_convolution,
+    image_detection,
     image_representation,
 )
 
@@ -78,8 +79,8 @@ def render_home() -> None:
         "O objetivo acadêmico é demonstrar, de forma acessível, como técnicas "
         "de computação gráfica, visão computacional e IA se relacionam. O módulo "
         "01 explora pixels, 02 demonstra convolução e filtros, e 03 usa um "
-        "modelo pré-treinado para classificar imagens. Os módulos 04–06 "
-        "continuam em desenvolvimento."
+        "modelo pré-treinado para classificar imagens e o módulo 04 localiza "
+        "objetos com SSDLite. Os módulos 05 e 06 continuam em desenvolvimento."
     )
     st.markdown(
         "**Tecnologias iniciais:** Python 3.12, Streamlit, NumPy, Pillow e OpenCV."
@@ -116,6 +117,9 @@ def main() -> None:
                 return
             if module.number == 3:
                 image_classification.render()
+                return
+            if module.number == 4:
+                image_detection.render()
                 return
             render_module_page(module)
             return

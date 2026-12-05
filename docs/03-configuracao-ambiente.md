@@ -20,10 +20,11 @@ uv run python scripts/download_models.py
 uv run streamlit run app.py
 ```
 
-O Streamlit informa no terminal o endereço local para abrir no navegador. O
-download do modelo é necessário uma vez para a primeira classificação; os pesos
-ficam em .cache/torch/checkpoints, ignorado pelo Git. Com dependências e pesos
-já instalados, a classificação funciona offline.
+O script prepara ambos os modelos por padrão. Selecione somente um com
+`--model classification` ou `--model detection`. O Streamlit informa no terminal
+o endereço local para abrir no navegador. Os pesos ficam em
+`.cache/torch/checkpoints`, ignorado pelo Git. Com dependências e pesos já
+instalados, classificação e detecção funcionam offline.
 
 ## Verificações
 

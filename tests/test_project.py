@@ -27,7 +27,8 @@ def test_navigation_has_six_distinct_module_pages() -> None:
     assert MODULES[0].status == "Implementado"
     assert MODULES[1].status == "Implementado"
     assert MODULES[2].status == "Implementado"
-    assert all(module.status == "Em desenvolvimento" for module in MODULES[3:])
+    assert MODULES[3].status == "Implementado"
+    assert all(module.status == "Em desenvolvimento" for module in MODULES[4:])
 
 
 def test_project_structure_and_streamlit_configuration_exist() -> None:
@@ -47,6 +48,7 @@ def test_project_structure_and_streamlit_configuration_exist() -> None:
         "docs/01-planejamento.md",
         "docs/02-arquitetura.md",
         "docs/03-configuracao-ambiente.md",
+        "docs/07-deteccao-objetos.md",
     )
     assert all((ROOT / path).exists() for path in expected_paths)
 

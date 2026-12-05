@@ -191,7 +191,8 @@ def test_classification_module_renders_without_loading_model_and_navigation_work
     assert len(app_test.tabs) == 7
     assert "classification_result" not in app_test.session_state
     assert MODULES[2].status == "Implementado"
-    assert all(module.status == "Em desenvolvimento" for module in MODULES[3:])
+    assert MODULES[3].status == "Implementado"
+    assert all(module.status == "Em desenvolvimento" for module in MODULES[4:])
 
     app_test.session_state["image_classification_tabs"] = "MobileNetV3"
     app_test.run(timeout=30)

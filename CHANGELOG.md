@@ -1,5 +1,16 @@
 # Changelog
 
+## Etapa 09 — 2026-12-04
+
+- Módulo 04 de detecção local em CPU com pesos oficiais SSDLite320
+  MobileNetV3 Large COCO_V1, carregados sob demanda e em cache independente.
+- Upload seguro e foto demonstrativa CC BY 4.0 atribuída; caixas, classe, escore,
+  contagens, tempos, filtros de visualização e exports PNG/CSV/JSON.
+- Demonstrações matemáticas de bounding boxes, IoU ajustável e NMS sintético por
+  classe/independente de classe; seção sobre AP/mAP e limitações.
+- Script de download para ambos os modelos e testes unitários/de integração com
+  detecção positiva real em CPU.
+
 ## Etapa 08 — 2026-12-04
 
 - Classificação local em CPU com MobileNetV3 Small e pesos oficiais

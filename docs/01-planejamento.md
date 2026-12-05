@@ -15,7 +15,9 @@ testes de fundação. Etapa 06 implementou o módulo 01 com análise determinís
 de imagens. A Etapa 07 implementou o módulo 02, com convolução, filtros,
 padding/stride, detecção de bordas e mapas de características. A Etapa 08
 implementou classificação com MobileNetV3 Small e pesos pré-treinados oficiais
-ImageNet-1K em CPU. Os módulos 04–06 seguem em desenvolvimento.
+ImageNet-1K em CPU. A Etapa 09 implementou o módulo 04 com SSDLite320
+MobileNetV3 Large e pesos COCO_V1 oficiais em CPU. Os módulos 05–06 seguem
+em desenvolvimento.
 
 ## Módulos previstos
 

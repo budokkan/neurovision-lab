@@ -38,7 +38,10 @@ MODULES = (
         status="Implementado",
     ),
     ModuleInfo(
-        4, "Detecção de objetos", "Como localizar e identificar objetos em uma imagem."
+        4,
+        "Detecção de objetos",
+        "Como localizar e identificar objetos em uma imagem.",
+        status="Implementado",
     ),
     ModuleInfo(
         5,

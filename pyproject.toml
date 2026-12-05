@@ -41,7 +41,7 @@ packages = ["src/neurovision"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 addopts = "-ra"
-markers = ["integration: usa os pesos oficiais MobileNetV3 já baixados"]
+markers = ["integration: usa os pesos oficiais TorchVision já baixados"]
 
 [tool.ruff]
 line-length = 88

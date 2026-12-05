@@ -60,7 +60,7 @@ weights.get_state_dict(progress=True, check_hash=True). O Torch Hub cache usa
 Preparação e execução:
 
     uv sync
-    uv run python scripts/download_models.py
+    uv run python scripts/download_models.py --model classification
     uv run streamlit run app.py
 
 Depois de instalar dependências e baixar pesos, o serviço lê o checkpoint local

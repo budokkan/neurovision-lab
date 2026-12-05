@@ -3,6 +3,7 @@
 import warnings
 from dataclasses import dataclass
 from io import BytesIO
+from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -13,6 +14,7 @@ MAX_FILE_BYTES = 12 * 1024 * 1024
 MAX_IMAGE_PIXELS = 8_000_000
 MAX_IMAGE_DIMENSION = 8192
 ALLOWED_FORMATS = {"PNG", "JPEG", "WEBP"}
+REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 
 
 class ImageLoadError(ValueError):
@@ -105,3 +107,15 @@ def load_demo_image(name: str) -> LoadedImage:
         source_format="PNG (gerada localmente)",
         original_file_size=None,
     )
+
+
+def load_public_demo_image() -> LoadedImage:
+    """Carrega a fotografia pública licenciada incluída para validar detecção."""
+    path = REPOSITORY_ROOT / "assets" / "demo" / "dog_by_the_pool_1280.jpg"
+    try:
+        data = path.read_bytes()
+    except OSError as error:
+        raise ImageLoadError(
+            "A imagem de demonstração licenciada não está disponível."
+        ) from error
+    return load_uploaded_image(data, path.name, "image/jpeg")

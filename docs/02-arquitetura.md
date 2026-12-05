@@ -10,11 +10,19 @@
   padding, stride, filtros, visualização de respostas, gradiente e ReLU.
 - `src/neurovision/core/classification.py`: transformações oficiais, formato de
   entrada, Softmax, ranking Top-5 e fingerprint/invalidação de resultados.
+- `src/neurovision/core/bounding_boxes.py`: geometria XYXY, clipping, IoU e NMS
+  didático por classe ou independente de classe.
+- `src/neurovision/core/object_detection.py`: transform do detector, validação de
+  saídas reais, filtros de visualização, estatísticas e exportação PNG/CSV/JSON.
 - `src/neurovision/modules/image_representation.py`: interface Streamlit do módulo 01.
 - `src/neurovision/modules/image_convolution.py`: interface Streamlit do módulo 02.
 - `src/neurovision/modules/image_classification.py`: interface do módulo 03.
+- `src/neurovision/modules/image_detection.py`: interface didática e detecção
+  interativa do módulo 04.
 - `src/neurovision/services/classification_model.py`: carregamento/cache do
   MobileNetV3 Small e metadados dos pesos oficiais.
+- `src/neurovision/services/detection_model.py`: carregamento independente/cache
+  do SSDLite320 MobileNetV3 Large e metadados oficiais COCO.
 - `scripts/download_models.py`: preparação offline do checkpoint verificado.
 - `src/neurovision/services/image_loader.py`: validação, orientação EXIF e
   normalização de imagens carregadas ou de demonstração.
@@ -45,6 +53,16 @@
   pacotes; o restante continua no índice PyPI padrão.
 - O checkpoint oficial fica em `.cache/torch/checkpoints`, ignorado pelo Git, e
   usa verificação de hash fornecida pelo Torch Hub.
+- Classificador e detector têm caches de recursos independentes, pesos e enums
+  próprios; nenhum modelo é construído durante a inicialização da aplicação.
+- A entrada do detector usa `weights.transforms()` em [0, 1]; normalização e
+  resize de aspecto preservado são feitos dentro do modelo. O modelo reescala as
+  caixas de saída para dimensões originais; a interface não transforma coordenadas
+  de novo.
+- Resultados numéricos ficam por sessão; arquivos PNG/CSV/JSON são gerados em
+  memória. Filtros de confiança/classe e visibilidade não chamam o modelo.
+- As demonstrações IoU/NMS usam funções puras no core; os dados sintéticos NMS
+  são identificados como exemplos matemáticos sem relação com predições reais.
 - Uploads são decodificados em memória e limitados a 12 MiB, 8 milhões de pixels
   e 8192 pixels por dimensão. Não há cache persistente de imagens.
 - Imagens com transparência são compostas sobre branco; a orientação EXIF é
