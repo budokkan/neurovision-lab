@@ -1,5 +1,15 @@
 # Changelog
 
+## Etapa 14.3 — 2026-12-05
+
+- Release estável `v1.0.0` publicada como Latest em
+  `https://github.com/budokkan/neurovision-lab/releases/tag/v1.0.0`, sem assets
+  adicionais; tag e `main` apontam para `f200b2d765c49e53c4a227673c3ee915059fe8d0`.
+- CI final de `main`: 120 aprovados, 8 integrações excluídas, 7,12 s; Ruff e
+  formatação aprovados (62 arquivos). A CI da tag também passou.
+- Suíte local: 128 testes aprovados, incluindo 8 integrações. README e notas da
+  Release atualizados com resultados finais e links absolutos.
+
 ## Etapa 14.2 — 2026-12-05
 
 - Publicação inicial do código em `https://github.com/budokkan/neurovision-lab`,
@@ -9,8 +19,8 @@
   as integrações, foram aprovados.
 - README atualizado com links e badge, metadados CFF associados ao repositório
   e notas de release preparadas em `docs/16-release-v1.0.0.md`.
-- A criação/publicação da tag `v1.0.0` e da Release permanece pendente de
-  confirmação remota após a publicação deste commit documental.
+- Naquele registro, a tag e a Release estavam pendentes; foram concluídas na
+  Etapa 14.3.
 
 ## Etapa 13 — 2026-12-05
 

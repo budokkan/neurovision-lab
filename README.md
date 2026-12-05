@@ -1,10 +1,11 @@
 # NeuroVision Lab
 
 [![CI](https://github.com/budokkan/neurovision-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/budokkan/neurovision-lab/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/budokkan/neurovision-lab?display_name=tag)](https://github.com/budokkan/neurovision-lab/releases/tag/v1.0.0)
 
 Laboratório web interativo e educacional para explorar **Inteligência Artificial aplicada à Computação Gráfica e à Visão Computacional**. O projeto foi desenvolvido para a disciplina de Computação Gráfica do curso de Engenharia de Software da Universidade do Distrito Federal (UnDF).
 
-> **Estado:** código publicado em [github.com/budokkan/neurovision-lab](https://github.com/budokkan/neurovision-lab), branch `main`. O commit inicial publicado é `475a5375b11b4e8547449b91f54d357d1c4541bf`. CI aprovado nesse commit. A tag e a Release `v1.0.0` ainda não foram confirmadas como publicadas.
+> **Estado:** [Release estável v1.0.0 publicada](https://github.com/budokkan/neurovision-lab/releases/tag/v1.0.0) e marcada como Latest. O repositório é público; `main` e a tag `v1.0.0` apontam para `f200b2d765c49e53c4a227673c3ee915059fe8d0`.
 
 ## Objetivos
 
@@ -93,7 +94,7 @@ uv run ruff format --check .
 uv run pytest -v
 ```
 
-No commit inicial publicado, o workflow [CI](https://github.com/budokkan/neurovision-lab/actions/runs/47560877084) concluiu com sucesso: Ruff, formatação e 120 testes aprovados em 9,51 s. A execução coletou 128 testes e excluiu intencionalmente os 8 testes de integração, que precisam dos checkpoints reais. Localmente, os **128 testes passaram**, incluindo as 8 integrações com modelos reais. Esses resultados remotos referem-se ao commit inicial; alterações locais posteriores precisam ser enviadas e validadas em uma nova execução.
+Na validação final, o workflow [CI da branch main](https://github.com/budokkan/neurovision-lab/actions/runs/47567406436) passou com Ruff, formatação e 120 testes aprovados em 7,12 s; 128 foram coletados e os 8 testes de integração foram excluídos intencionalmente por dependerem dos checkpoints reais. A execução [CI da tag v1.0.0](https://github.com/budokkan/neurovision-lab/actions/runs/47567480107) também passou. Localmente, os **128 testes passaram**, incluindo as 8 integrações. A licença MIT foi reconhecida pelo GitHub para o código do repositório; os termos de bibliotecas, pesos, datasets e imagens continuam distintos e estão descritos nos avisos.
 
 ## Fundamentos matemáticos em breve
 
