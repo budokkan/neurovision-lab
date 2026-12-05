@@ -1,5 +1,14 @@
 # Changelog
 
+## Etapa 13 — 2026-12-05
+
+- Documentação final para usuário, relatório técnico/acadêmico, demonstração,
+  publicação futura e solução de problemas.
+- README consolidado, metadados de citação em `CITATION.cff` e guia de
+  contribuição; avisos de terceiros revisados para distinguir código,
+  dependências, pesos, datasets e imagem licenciada.
+- Nenhuma publicação, tag ou commit de release foi realizada nesta etapa.
+
 ## Etapa 12 — 2026-12-05
 
 - Auditoria técnica, revisão de dependências, testes integrados e registro dos

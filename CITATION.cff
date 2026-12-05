@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Se você usar este software, cite-o como indicado abaixo."
+title: "NeuroVision Lab"
+abstract: >-
+  Laboratório web educacional para explorar processamento digital de imagens,
+  computação gráfica e modelos de visão computacional executados localmente.
+authors:
+  - name: "João Pedro"
+type: software
+version: 1.0.0
+license: MIT

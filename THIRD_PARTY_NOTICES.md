@@ -26,31 +26,37 @@ e origens, está em `uv.lock`; mantenha os avisos/licenças de cada distribuiç�
 redistribuí-la. PyTorch e OpenCV incorporam componentes de terceiros, cujos
 avisos são mais extensos que a licença principal.
 
-## Pesos pré-treinados e dados
+## Pesos pré-treinados, dados e imagem demonstrativa
 
 Os checkpoints não são versionados no Git. O script de preparação os baixa para
 um cache local ignorado. O código informa a origem, versão dos pesos e hash:
 
 - MobileNetV3 Small ImageNet-1K V1, SSDLite320 MobileNetV3 Large COCO V1 e
   LR-ASPP MobileNetV3 Large COCO_WITH_VOC_LABELS_V1 são pesos publicados pelo
-  Torchvision. O código-fonte do Torchvision é BSD, mas as condições do conjunto
-  de treinamento também importam. [Os termos do ImageNet](https://www.image-net.org/download)
-  limitam o uso das imagens ao contexto de pesquisa e educação não comercial.
-- O checkpoint ESPCN x2 vem do projeto
-  [TF-ESPCN](https://github.com/fannymonori/TF-ESPCN), sob Apache 2.0. O modelo
-  foi treinado com [DIV2K](https://data.vision.ee.ethz.ch/cvl/DIV2K/); os termos
-  desse conjunto restringem o uso à pesquisa acadêmica. Não foi encontrada
-  licença específica que amplie os direitos de redistribuição do checkpoint.
-- A foto demonstrativa de detecção é creditada ao autor e publicada sob CC BY 4.0.
-  Para COCO, as anotações são CC BY 4.0, enquanto os direitos das imagens seguem
-  os termos individuais do Flickr. [Termos oficiais do COCO](https://cocodataset.org/dataset/termsofuse.htm).
+  Torchvision. A licença BSD do código-fonte do Torchvision não determina, por
+  si só, os termos dos dados associados aos pesos. [O acordo de acesso do
+  ImageNet](https://image-net.org/accessagreement) limita o uso do conjunto a
+  pesquisa não comercial e educação.
+- O projeto upstream [TF-ESPCN](https://github.com/fannymonori/TF-ESPCN) declara
+  Apache 2.0 para seu projeto. O checkpoint ESPCN x2 baixado pelo NeuroVision
+  Lab não tem uma licença específica identificada que confirme direitos de
+  redistribuição do arquivo. O modelo está associado ao [DIV2K](https://data.vision.ee.ethz.ch/cvl/DIV2K/),
+  cujo material é disponibilizado para pesquisa acadêmica e mantém direitos dos
+  titulares originais. Não presumir autorização comercial ou de redistribuição.
+- A fotografia de demonstração de detecção é “Dog by the pool”, de Doriguzzi,
+  disponibilizada sob CC BY 4.0; a cópia do projeto foi redimensionada. Consulte
+  `assets/demo/ATTRIBUTION.md` e a [página do arquivo](https://commons.wikimedia.org/wiki/File:Dog_by_the_pool.jpg).
+- Para COCO, as anotações são CC BY 4.0, enquanto direitos das fotografias
+  seguem os termos individuais do Flickr. Consulte os [termos oficiais do
+  COCO](https://cocodataset.org/dataset/termsofuse.htm) e o [aviso do
+  Torchvision sobre datasets](https://github.com/pytorch/vision#disclaimer-on-datasets).
 
 ## Uso e distribuição
 
-O código autoral deste repositório está sob MIT, conforme `LICENSE`. A aptidão
-para demonstração acadêmica decorre da finalidade educacional declarada e das
-licenças das dependências; não é uma opinião jurídica. A publicação do código
-fonte sem os checkpoints mantém essa separação, mas a aplicação pode baixá-los
-sob demanda. O projeto não declara liberados o uso comercial, o reempacotamento
-ou a redistribuição dos pesos ou das imagens de treinamento. Reavalie os termos
-dos dados e de cada checkpoint antes de ampliar o uso.
+O código autoral deste repositório está sob MIT, conforme `LICENSE`. Essa licença
+não se estende automaticamente a bibliotecas, checkpoints, datasets ou imagens.
+A demonstração acadêmica local é o escopo considerado pela auditoria, não uma
+opinião jurídica nem autorização universal. O código pode baixar pesos de suas
+origens sob demanda; o projeto não declara liberados uso comercial,
+reempacotamento ou redistribuição dos pesos e imagens de treinamento. Reavalie
+os termos de cada fonte e checkpoint antes de ampliar o uso.

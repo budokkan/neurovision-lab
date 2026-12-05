@@ -15,17 +15,18 @@ versão suportada a Python `>=3.12,<3.13`.
 Na raiz do repositório:
 
 ```bash
-uv sync
+uv sync --locked
 uv run python scripts/download_models.py
 uv run streamlit run app.py
 ```
 
 O script prepara os quatro modelos por padrão. Selecione somente um com
 `--model classification`, `--model detection`, `--model segmentation` ou
-`--model super_resolution`. O
-Streamlit informa no terminal o endereço local para abrir no navegador. Os pesos ficam em
-`.cache/torch/checkpoints`, ignorado pelo Git. Com dependências e pesos já
-instalados, classificação, detecção, segmentação e super-resolução funcionam offline.
+`--model super_resolution`. O Streamlit informa no terminal o endereço local
+para abrir no navegador. Os pesos ficam em `.cache/torch/checkpoints`, ignorado
+pelo Git. Com dependências e pesos já instalados, classificação, detecção,
+segmentação e super-resolução funcionam offline. Em ambiente já preparado, a
+instalação travada pode ser verificada com `uv sync --locked --offline`.
 
 ## Verificações
 
