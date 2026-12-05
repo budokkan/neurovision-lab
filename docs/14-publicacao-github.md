@@ -1,6 +1,6 @@
 # Plano de publicação no GitHub
 
-Este documento prepara uma publicação futura e não executa nenhuma ação remota. Na revisão da Etapa 13, o branch era `main`, o commit examinado era `630a10c`, a árvore estava limpa e não havia remoto nem tags configuradas. Confirme novamente esses fatos antes de publicar, pois o estado local pode mudar.
+Este documento registra o plano e o estado efetivamente confirmado da publicação. Na revisão da Etapa 13, o branch era `main`, o commit examinado era `630a10c`, a árvore estava limpa e não havia remoto nem tags configuradas. Confirme novamente esses fatos antes de publicar, pois o estado local pode mudar.
 
 ## Estado e critérios
 
@@ -10,6 +10,14 @@ Este documento prepara uma publicação futura e não executa nenhuma ação rem
 - A homologação local registrou 128 testes, dos quais 8 usam checkpoints reais. Prepare os pesos e execute a suíte completa antes de publicar.
 - `THIRD_PARTY_NOTICES.md` separa licença do código, dependências, checkpoints, datasets e foto demonstrativa. Não publique checkpoints, cache, ambientes virtuais ou imagens de terceiros sem autorização aplicável.
 - README e documentação não especificam uma URL GitHub; não há URL de repositório a preencher automaticamente.
+
+## Retomada da Etapa 14.1
+
+- O mantenedor informou que `uvx --python 3.12 cffconvert --validate` aprovou `CITATION.cff` segundo o schema CFF 1.2.0. A validação anterior desta etapa ainda não pôde ser repetida neste executor por falta de resolução DNS para o PyPI.
+- Nesta execução, `gh auth status` indicou credencial inválida para a conta ativa `budokkan`; `gh api user --jq '.login'` não alcançou `api.github.com`. Portanto, a autenticação disponível ao executor não está confirmada.
+- A árvore local estava limpa em `main`, no commit `3b663dd`, sem `origin`. As verificações remotas e a criação do repositório aguardam autenticação válida neste ambiente.
+- Nenhum repositório foi criado ou alterado, nenhum push/tag/release foi feito e nenhum workflow remoto foi executado nesta retomada.
+- As quebras de linha intencionais na identificação acadêmica em `docs/12-relatorio-tecnico.md` foram preservadas com `<br>` sem espaços finais.
 
 ## Preparar o repositório remoto
 

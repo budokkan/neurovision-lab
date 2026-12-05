@@ -1,8 +1,8 @@
 # Relatório técnico e acadêmico
 
-**Projeto:** NeuroVision Lab — versão candidata 1.0.0  
-**Curso:** Engenharia de Software, Universidade do Distrito Federal (UnDF)  
-**Disciplina:** Computação Gráfica  
+**Projeto:** NeuroVision Lab — versão candidata 1.0.0<br>
+**Curso:** Engenharia de Software, Universidade do Distrito Federal (UnDF)<br>
+**Disciplina:** Computação Gráfica<br>
 **Equipe registrada:** Tiago, Giovanna, João Pedro e Camila. O registro disponível atribui a João Pedro a responsabilidade pelo desenvolvimento técnico; não há evidência suficiente para detalhar contribuições individuais adicionais.
 
 ## Resumo
