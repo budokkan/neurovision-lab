@@ -10,6 +10,8 @@
   classe/independente de classe; seção sobre AP/mAP e limitações.
 - Script de download para ambos os modelos e testes unitários/de integração com
   detecção positiva real em CPU.
+- Revalidação em 2026-12-05: 80 testes aprovados, NMS CPU confirmado e
+  benchmark de dez inferências registrado na documentação da Etapa 09.
 
 ## Etapa 08 — 2026-12-04
 

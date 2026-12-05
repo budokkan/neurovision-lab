@@ -201,24 +201,26 @@ do modelo; a classe **dog** ficou em 0,7380, com caixa
 `(304.45, 137.87, 1080.96, 960.00)` após clipping e mapeamento para a imagem
 original. Isso valida uma detecção positiva, não qualidade geral ou mAP.
 
-Medições em AMD Ryzen 7 5825U, CPU, Python 3.12.16, PyTorch 2.14.1+cpu,
-TorchVision 0.29.2+cpu, oito threads, foto 1280 × 960. Um download frio do
-checkpoint detector levou 8,66 s; construção/importação do detector com pesos
-em cache levou 5,74 s numa execução separada. Após dois aquecimentos, dez
-execuções apresentaram:
+Medição repetida em 2026-12-05 em AMD Ryzen 7 5825U, CPU, Python 3.12.16,
+PyTorch 2.14.1+cpu, TorchVision 0.29.2+cpu, oito threads e foto 1280 × 960.
+Após dois aquecimentos, foram feitas dez inferências. O checkpoint já estava em
+cache; leitura dos pesos e construção do detector levaram 0,30 s nesta execução.
+O download frio medido anteriormente levou 8,66 s. As dez inferências
+apresentaram:
 
 | Etapa medida | Média | Mediana |
 | --- | ---: | ---: |
-| Transformação pública/entrada | 38,61 ms | 38,59 ms |
-| Forward completo do modelo | 68,64 ms | 68,01 ms |
-| Validação e decodificação das caixas | 4,52 ms | 4,46 ms |
-| Soma das etapas medidas | 111,77 ms | 111,06 ms |
+| Transformação pública/entrada | 40,57 ms | 40,64 ms |
+| Forward completo do modelo | 80,69 ms | 78,51 ms |
+| Validação e decodificação das caixas | 6,08 ms | 6,07 ms |
+| Soma das etapas medidas | 127,34 ms | 125,22 ms |
 
 O *forward completo* inclui resize e normalização internos, inferência e NMS do
-TorchVision; não é uma medida isolada de kernels da rede. Em um processo com
-ambos os classificadores carregados, `/proc/self/status` mostrou RSS de 384.160
-KiB; o pico do processo durante as medições foi 449.184 KiB. Inclui runtime e
-bibliotecas PyTorch, não apenas memória dos pesos.
+TorchVision; não é uma medida isolada de kernels da rede. Em um processo com os
+dois modelos carregados, `/proc/self/status` mostrou RSS de 420.496 KiB e pico
+residente de 428.188 KiB. Inclui runtime e bibliotecas PyTorch, não apenas
+memória dos pesos. O operador NMS da TorchVision também foi invocado diretamente
+com tensores em CPU e retornou a caixa esperada.
 
 ## Roteiro curto de demonstração
 
