@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_main_modules_import_and_version_is_defined() -> None:
     """Os módulos principais devem poder ser importados."""
-    assert __version__ == "0.1.0"
+    assert __version__ == "1.0.0"
     assert callable(app.main)
 
 
@@ -42,6 +42,9 @@ def test_project_structure_and_streamlit_configuration_exist() -> None:
         "uv.lock",
         ".python-version",
         ".streamlit/config.toml",
+        ".github/workflows/ci.yml",
+        "THIRD_PARTY_NOTICES.md",
+        "docs/10-auditoria-homologacao.md",
         "assets/styles/main.css",
         "src/neurovision/core",
         "src/neurovision/modules",
@@ -63,7 +66,8 @@ def test_application_configuration_declares_python_312() -> None:
     """Metadados do projeto devem limitar o runtime à linha Python 3.12."""
     project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'requires-python = ">=3.12,<3.13"' in project
-    assert (ROOT / ".streamlit/config.toml").is_file()
+    streamlit_config = (ROOT / ".streamlit/config.toml").read_text(encoding="utf-8")
+    assert "gatherUsageStats = false" in streamlit_config
 
 
 def test_streamlit_home_and_module_one_render_without_exceptions() -> None:

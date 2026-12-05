@@ -41,25 +41,25 @@ class SuperResolutionModelBundle:
     lock: threading.Lock
 
 
-def _opencv_compatible_graph(data: bytes) -> bytes:
-    """Renomeia o atributo TF `block_size` para o nome esperado pelo OpenCV.
+def _rewrite_graph_attribute(data: bytes, old: bytes, new: bytes) -> bytes:
+    """Reescreve somente uma chave de atributo em `GraphDef.node[].attr`.
 
-    O export TensorFlow original continua intacto. A transformação recursiva
-    recompõe os comprimentos protobuf dos nós e campos que contêm o atributo.
+    Os campos de pesos e valores de `AttrValue` são mantidos como bytes opacos.
+    Só são reconstruídos os comprimentos protobuf dos nós/entradas de mapa que
+    contêm a chave substituída. Essa estrutura delimitada evita interpretar
+    bytes de tensores treinados como mensagens protobuf aninhadas.
     """
 
     def read_varint(payload: bytes, offset: int) -> tuple[int, int]:
         value = shift = 0
-        while offset < len(payload):
+        while offset < len(payload) and shift <= 63:
             byte = payload[offset]
             offset += 1
             value |= (byte & 127) << shift
             if byte < 128:
                 return value, offset
             shift += 7
-            if shift > 63:
-                break
-        raise ValueError("varint inválido")
+        raise ValueError("varint protobuf inválido ou truncado")
 
     def encode_varint(value: int) -> bytes:
         encoded = bytearray()
@@ -69,57 +69,81 @@ def _opencv_compatible_graph(data: bytes) -> bytes:
         encoded.append(value)
         return bytes(encoded)
 
-    def rewrite(message: bytes, depth: int = 0) -> bytes:
-        if depth > 40:
-            raise ValueError("profundidade protobuf inesperada")
+    def fields(message: bytes):
         offset = 0
-        output = bytearray()
         while offset < len(message):
             start = offset
             tag, offset = read_varint(message, offset)
-            field_number, wire_type = tag >> 3, tag & 7
-            if wire_type == 0:
+            number, wire = tag >> 3, tag & 7
+            if number == 0:
+                raise ValueError("número de campo protobuf inválido")
+            payload = None
+            payload_start = offset
+            if wire == 0:
                 _, offset = read_varint(message, offset)
-                output.extend(message[start:offset])
-            elif wire_type == 1:
+            elif wire == 1:
                 offset += 8
-                output.extend(message[start:offset])
-            elif wire_type == 2:
+            elif wire == 2:
                 size, payload_start = read_varint(message, offset)
-                end = payload_start + size
-                if end > len(message):
+                offset = payload_start + size
+                if offset > len(message):
                     raise ValueError("campo protobuf truncado")
-                payload = message[payload_start:end]
-                rewritten = payload
-                if payload == b"block_size" and field_number == 1:
-                    rewritten = b"blocksize"
-                elif b"block_size" in payload:
-                    try:
-                        rewritten = rewrite(payload, depth + 1)
-                    except ValueError:
-                        pass
-                output.extend(encode_varint(tag))
-                output.extend(encode_varint(len(rewritten)))
-                output.extend(rewritten)
-                offset = end
-            elif wire_type == 5:
+                payload = message[payload_start:offset]
+            elif wire == 5:
                 offset += 4
-                output.extend(message[start:offset])
             else:
-                raise ValueError("tipo protobuf não suportado")
+                raise ValueError("tipo protobuf não suportado no GraphDef")
+            if offset > len(message):
+                raise ValueError("campo protobuf truncado")
+            yield number, wire, tag, start, offset, payload
+
+    def wrap(tag: int, payload: bytes) -> bytes:
+        return encode_varint(tag) + encode_varint(len(payload)) + payload
+
+    changed_count = 0
+
+    def rewrite_entry(entry: bytes) -> bytes:
+        nonlocal changed_count
+        output = bytearray()
+        for number, wire, tag, start, end, payload in fields(entry):
+            if number == 1 and wire == 2 and payload == old:
+                output.extend(wrap(tag, new))
+                changed_count += 1
+            else:
+                output.extend(entry[start:end])
+        return bytes(output)
+
+    def rewrite_node(node: bytes) -> bytes:
+        output = bytearray()
+        for number, wire, tag, start, end, payload in fields(node):
+            if number == 5 and wire == 2 and payload is not None:
+                output.extend(wrap(tag, rewrite_entry(payload)))
+            else:
+                output.extend(node[start:end])
         return bytes(output)
 
     try:
-        transformed = rewrite(data)
+        output = bytearray()
+        for number, wire, tag, start, end, payload in fields(data):
+            if number == 1 and wire == 2 and payload is not None:
+                output.extend(wrap(tag, rewrite_node(payload)))
+            else:
+                output.extend(data[start:end])
     except ValueError as error:
         raise SuperResolutionModelLoadError(
             "O grafo ESPCN não pôde ser adaptado para o importador OpenCV instalado."
         ) from error
-    if data.count(b"block_size") != 1 or transformed.count(b"blocksize") != 1:
+    if changed_count != 1:
         raise SuperResolutionModelLoadError(
-            "O checkpoint não contém o atributo DepthToSpace esperado pelo ESPCN x2."
+            "Era esperada uma chave DepthToSpace no checkpoint ESPCN; "
+            f"foram encontradas {changed_count}."
         )
-    return transformed
+    return bytes(output)
+
+
+def _opencv_compatible_graph(data: bytes) -> bytes:
+    """Adapta a chave do checkpoint TF sem alterar valores ou pesos do grafo."""
+    return _rewrite_graph_attribute(data, b"block_size", b"blocksize")
 
 
 def _verify_weights(path: Path = WEIGHTS_PATH) -> str:

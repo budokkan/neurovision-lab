@@ -80,6 +80,16 @@ def test_upload_applies_exif_orientation_and_accepts_jpeg() -> None:
     assert loaded.rgb.shape == (2, 3, 3)
 
 
+def test_upload_rejects_filename_extension_that_disagrees_with_image() -> None:
+    png = encode_image(Image.new("RGB", (2, 2)), "PNG")
+    jpeg = encode_image(Image.new("RGB", (2, 2)), "JPEG")
+
+    with pytest.raises(ImageLoadError, match="extensão.*formato"):
+        load_uploaded_image(png, "photo.jpg", "image/png")
+    with pytest.raises(ImageLoadError, match="extensão.*formato"):
+        load_uploaded_image(jpeg, "photo.png", "image/jpeg")
+
+
 @pytest.mark.parametrize(
     ("data", "filename", "content_type", "message"),
     [

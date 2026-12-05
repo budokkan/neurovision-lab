@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import numpy as np
+import pytest
 from streamlit.testing.v1 import AppTest
 
 from neurovision.services.image_loader import load_public_demo_image
@@ -13,6 +14,7 @@ from neurovision.services.super_resolution_model import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
+pytestmark = pytest.mark.integration
 
 
 def test_espcn_weights_load_and_infer_on_cpu() -> None:
@@ -21,6 +23,14 @@ def test_espcn_weights_load_and_infer_on_cpu() -> None:
     )
     image = load_public_demo_image().rgb[:128, :128]
     bundle = load_super_resolution_model.__wrapped__()
+    original_weights = WEIGHTS_PATH.read_bytes()
+    adapted_graph = bundle.graph_path.read_bytes()
+    from neurovision.services.super_resolution_model import _rewrite_graph_attribute
+
+    restored_graph = _rewrite_graph_attribute(
+        adapted_graph, b"blocksize", b"block_size"
+    )
+    assert restored_graph == original_weights
     output, metadata = upscale_espcn(image, bundle)
     assert output.shape == (256, 256, 3)
     assert output.dtype == np.uint8

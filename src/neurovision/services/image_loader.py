@@ -14,6 +14,11 @@ MAX_FILE_BYTES = 12 * 1024 * 1024
 MAX_IMAGE_PIXELS = 8_000_000
 MAX_IMAGE_DIMENSION = 8192
 ALLOWED_FORMATS = {"PNG", "JPEG", "WEBP"}
+FORMAT_SUFFIXES = {
+    "PNG": {".png"},
+    "JPEG": {".jpg", ".jpeg"},
+    "WEBP": {".webp"},
+}
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 
 
@@ -64,6 +69,10 @@ def load_uploaded_image(
                 source_format = (source.format or "").upper()
                 if source_format not in ALLOWED_FORMATS:
                     raise ImageLoadError("Formato não permitido. Use PNG, JPG ou WEBP.")
+                if Path(filename).suffix.lower() not in FORMAT_SUFFIXES[source_format]:
+                    raise ImageLoadError(
+                        "A extensão do arquivo não corresponde ao formato da imagem."
+                    )
                 width, height = source.size
                 if width > MAX_IMAGE_DIMENSION or height > MAX_IMAGE_DIMENSION:
                     raise ImageLoadError(

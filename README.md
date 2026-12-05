@@ -113,6 +113,8 @@ uv run pytest -v
 - [Detecção de objetos com IA](docs/07-deteccao-objetos.md)
 - [Segmentação de imagens com IA](docs/08-segmentacao-imagens.md)
 - [Super-resolução de imagens](docs/09-super-resolucao.md)
+- [Auditoria técnica e homologação](docs/10-auditoria-homologacao.md)
+- [Avisos de terceiros](THIRD_PARTY_NOTICES.md)
 
 ## Licença
 

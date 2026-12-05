@@ -1,5 +1,15 @@
 # Changelog
 
+## Etapa 12 — 2026-12-05
+
+- Auditoria técnica, revisão de dependências, testes integrados e registro dos
+  critérios e limites de homologação em `docs/10-auditoria-homologacao.md`.
+- CI de pull requests e pushes com dependências travadas, Ruff, formatação e
+  testes sem os checkpoints de integração.
+- Correções para extensão/formato de upload, telemetria desativada por padrão e
+  adaptação estrutural do grafo ESPCN com preservação reversível dos bytes.
+- Versão candidata 1.0.0 e avisos de licenças de dependências, dados e modelos.
+
 ## Etapa 11 — 2026-12-05
 
 - Módulo 06 com interpolação por vizinho mais próximo, bilinear e bicúbica,
