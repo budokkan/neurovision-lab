@@ -1,66 +1,88 @@
-# Plano de publicação no GitHub
+# Publicação no GitHub e release
 
-Este documento registra o plano e o estado efetivamente confirmado da publicação. Na revisão da Etapa 13, o branch era `main`, o commit examinado era `630a10c`, a árvore estava limpa e não havia remoto nem tags configuradas. Confirme novamente esses fatos antes de publicar, pois o estado local pode mudar.
+## Repositório publicado
 
-## Estado e critérios
+O mantenedor confirmou pela API do GitHub a publicação pública em [github.com/budokkan/neurovision-lab](https://github.com/budokkan/neurovision-lab), branch `main`, com o commit inicial `475a5375b11b4e8547449b91f54d357d1c4541bf`. A URL foi adicionada ao README e ao `CITATION.cff`.
 
-- Versão declarada no projeto: candidata `1.0.0`; não existe release/tag publicada.
-- Workflow `.github/workflows/ci.yml` configurado para push e pull request, com permissão `contents: read`, Python 3.12, uv 0.13.13, lint, formatação e testes sem `integration`.
-- A CI ainda não tem execução hospedada documentada. Antes de anunciar release, confirme uma execução verde no GitHub Actions.
-- A homologação local registrou 128 testes, dos quais 8 usam checkpoints reais. Prepare os pesos e execute a suíte completa antes de publicar.
-- `THIRD_PARTY_NOTICES.md` separa licença do código, dependências, checkpoints, datasets e foto demonstrativa. Não publique checkpoints, cache, ambientes virtuais ou imagens de terceiros sem autorização aplicável.
-- README e documentação não especificam uma URL GitHub; não há URL de repositório a preencher automaticamente.
+O executor desta atualização não conseguiu acessar a API nem validar a sessão local do GitHub CLI: `gh auth status` indica token inválido, e as chamadas HTTPS falham por resolução DNS. Os resultados remotos abaixo foram fornecidos pelo mantenedor; a nova atualização documental ainda precisa ser enviada e validada.
 
-## Retomada da Etapa 14.1
+## Integração contínua
 
-- O mantenedor informou que `uvx --python 3.12 cffconvert --validate` aprovou `CITATION.cff` segundo o schema CFF 1.2.0. A validação anterior desta etapa ainda não pôde ser repetida neste executor por falta de resolução DNS para o PyPI.
-- Nesta execução, `gh auth status` indicou credencial inválida para a conta ativa `budokkan`; `gh api user --jq '.login'` não alcançou `api.github.com`. Portanto, a autenticação disponível ao executor não está confirmada.
-- A árvore local estava limpa em `main`, no commit `3b663dd`, sem `origin`. As verificações remotas e a criação do repositório aguardam autenticação válida neste ambiente.
-- Nenhum repositório foi criado ou alterado, nenhum push/tag/release foi feito e nenhum workflow remoto foi executado nesta retomada.
-- As quebras de linha intencionais na identificação acadêmica em `docs/12-relatorio-tecnico.md` foram preservadas com `<br>` sem espaços finais.
+Execução confirmada pelo mantenedor: [GitHub Actions — CI, run 47560877084](https://github.com/budokkan/neurovision-lab/actions/runs/47560877084), workflow `CI`, job `quality`, conclusão `success`, no commit inicial publicado.
 
-## Preparar o repositório remoto
+- Instalação de dependências travadas, Ruff e formatação: aprovados.
+- 128 testes coletados; 120 selecionados e aprovados em 9,51 segundos.
+- Os 8 testes de integração foram excluídos intencionalmente pela configuração do workflow, pois precisam dos checkpoints reais.
+- A suíte local completa aprovou 128 testes, incluindo os 8 testes de integração.
 
-Crie ou selecione um repositório vazio sob a conta/organização correta e substitua `<URL_DO_REPOSITORIO>` pela URL HTTPS ou SSH recebida do GitHub. A URL precisa ser definida pelo mantenedor.
+O resultado do run 47560877084 refere-se ao commit inicial. Depois de enviar este commit de documentação, aguarde e confira a nova execução antes de criar a tag e a release.
+
+## Citação
+
+O mantenedor informou que `uvx --python 3.12 cffconvert --validate` aprovou `CITATION.cff` pelo schema 1.2.0. O campo `repository-code` aponta para o repositório público. O validador não pôde ser executado novamente neste executor sem rede; portanto, após esta alteração, repita o comando acima no terminal autenticado/com acesso ao PyPI.
+
+## Auditoria e licenciamento
+
+A revisão local encontrou 72 arquivos rastreados, nenhum checkpoint, upload pessoal ou padrão de segredo, nenhum arquivo rastreado acima de 1 MiB e nenhum artefato de modelo nos objetos alcançáveis do histórico verificado. `.cache/`, `.venv/` e caches são ignorados. A fotografia de demonstração tem atribuição CC BY 4.0 em `assets/demo/ATTRIBUTION.md`.
+
+A MIT aplica-se ao código autoral. Bibliotecas, checkpoints, datasets e a fotografia têm termos distintos. Os avisos não concedem licença comercial ou redistribuição dos pesos. Os checkpoints não são incluídos na publicação. `pip-audit` não reconheceu as wheels CPU de PyTorch/Torchvision; consulte `THIRD_PARTY_NOTICES.md` e `docs/10-auditoria-homologacao.md`.
+
+## Estado da release
+
+As notas estão preparadas em [docs/16-release-v1.0.0.md](16-release-v1.0.0.md). No momento deste registro, não foi possível confirmar por API se a tag `v1.0.0` já existe, enviar este commit, verificar uma execução CI posterior ou confirmar uma página de Release. Não crie/substitua a tag até verificar que ela não existe e que a nova CI passou.
+
+## Comandos para concluir no terminal autenticado
+
+No terminal em que `gh auth status` confirma `budokkan` e há conectividade GitHub:
 
 ```bash
+gh auth status
+gh api user --jq '.login'
 git status --short
-git remote -v
-git log -1 --oneline
-git remote add origin <URL_DO_REPOSITORIO>
-git remote -v
-```
-
-Se `origin` já existir, confira destino e permissões antes de atualizá-lo. Não publique uma árvore suja sem revisão dos arquivos adicionados e removidos.
-
-## Verificações antes do primeiro push
-
-```bash
-uv sync --locked
-uv run ruff check .
-uv run ruff format --check .
-uv run pytest -v
-git diff --check
-git status --short
-```
-
-Revise se `.cache/`, `.venv/`, dados, checkpoints e segredos estão excluídos pelo `.gitignore`. Confira links, `CITATION.cff` e atribuições. A auditoria de dependências não reconheceu as wheels CPU Torch/Torchvision; documente essa lacuna em vez de declarar ausência total de vulnerabilidades.
-
-Após avaliação do mantenedor, o push inicial sem sobrescrever histórico seria:
-
-```bash
 git push -u origin main
+gh run list --repo budokkan/neurovision-lab --branch main --limit 5
 ```
 
-Abra Actions, confirme o resultado do workflow e confira o conteúdo renderizado do README. Se a CI falhar, corrija e repita antes de anunciar a versão.
+Acompanhe o run mais recente de `main` com o ID retornado:
 
-## Tag e release
+```bash
+gh run watch ID_DO_RUN --repo budokkan/neurovision-lab --exit-status
+```
 
-Somente depois da avaliação final, da CI verde e da confirmação das condições de distribuição, o mantenedor pode criar uma tag anotada e enviá-la. Exemplo para execução futura:
+Confirme os tópicos e metadados públicos:
+
+```bash
+gh repo view budokkan/neurovision-lab --json name,owner,visibility,defaultBranchRef,url,description
+gh repo edit budokkan/neurovision-lab \
+  --description "Laboratório educacional interativo de Inteligência Artificial aplicada à Computação Gráfica e Visão Computacional, desenvolvido com Python, Streamlit, PyTorch e OpenCV."
+```
+
+```bash
+gh repo edit budokkan/neurovision-lab \
+  --add-topic python --add-topic streamlit --add-topic pytorch \
+  --add-topic torchvision --add-topic opencv --add-topic computer-vision \
+  --add-topic computer-graphics --add-topic deep-learning \
+  --add-topic image-processing --add-topic image-classification \
+  --add-topic object-detection --add-topic semantic-segmentation \
+  --add-topic super-resolution --add-topic education --add-topic undf
+```
+
+Antes da tag, confirme se já existe:
+
+```bash
+git ls-remote --tags origin refs/tags/v1.0.0
+gh release view v1.0.0 --repo budokkan/neurovision-lab
+```
+
+Se ambas as verificações confirmarem ausência, a CI deste commit estiver verde, e o `git status --short` estiver limpo:
 
 ```bash
 git tag -a v1.0.0 -m "NeuroVision Lab v1.0.0"
 git push origin v1.0.0
+gh release create v1.0.0 \
+  --repo budokkan/neurovision-lab \
+  --title "NeuroVision Lab v1.0.0 — Academic Release" \
+  --notes-file docs/16-release-v1.0.0.md
 ```
 
-Em seguida, crie o release no GitHub associado à tag, com notas compatíveis com `CHANGELOG.md`, link para `CITATION.cff` e avisos de terceiros. Não anexar pesos/modelos ou imagens sem direitos confirmados. O estado candidato atual não foi marcado, enviado ou publicado.
+Não anexe checkpoints, caches, ambientes virtuais nem uploads. Confirme a Release com `gh release view v1.0.0 --repo budokkan/neurovision-lab` e a tag remota com `git ls-remote --tags origin refs/tags/v1.0.0`.

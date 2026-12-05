@@ -1,8 +1,10 @@
 # NeuroVision Lab
 
+[![CI](https://github.com/budokkan/neurovision-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/budokkan/neurovision-lab/actions/workflows/ci.yml)
+
 Laboratório web interativo e educacional para explorar **Inteligência Artificial aplicada à Computação Gráfica e à Visão Computacional**. O projeto foi desenvolvido para a disciplina de Computação Gráfica do curso de Engenharia de Software da Universidade do Distrito Federal (UnDF).
 
-> **Estado:** versão candidata 1.0.0, preparada para avaliação acadêmica. O repositório não tem remoto ou tag de release configurados; a versão ainda não foi publicada.
+> **Estado:** código publicado em [github.com/budokkan/neurovision-lab](https://github.com/budokkan/neurovision-lab), branch `main`. O commit inicial publicado é `475a5375b11b4e8547449b91f54d357d1c4541bf`. CI aprovado nesse commit. A tag e a Release `v1.0.0` ainda não foram confirmadas como publicadas.
 
 ## Objetivos
 
@@ -91,7 +93,7 @@ uv run ruff format --check .
 uv run pytest -v
 ```
 
-O workflow de CI está em `.github/workflows/ci.yml`; até a auditoria ele ainda não tinha sido executado em um runner remoto. A CI exclui testes de integração, pois estes precisam dos checkpoints preparados.
+No commit inicial publicado, o workflow [CI](https://github.com/budokkan/neurovision-lab/actions/runs/47560877084) concluiu com sucesso: Ruff, formatação e 120 testes aprovados em 9,51 s. A execução coletou 128 testes e excluiu intencionalmente os 8 testes de integração, que precisam dos checkpoints reais. Localmente, os **128 testes passaram**, incluindo as 8 integrações com modelos reais. Esses resultados remotos referem-se ao commit inicial; alterações locais posteriores precisam ser enviadas e validadas em uma nova execução.
 
 ## Fundamentos matemáticos em breve
 
@@ -102,7 +104,7 @@ Uma imagem RGB pode ser representada por um tensor `I ∈ ℝ^(H×W×3)`. Um fil
 - Saídas dependem dos dados de treinamento, classes disponíveis, qualidade e enquadramento da imagem; não são garantidas como corretas.
 - Modelos e operações são demonstrativos e não substituem validação profissional.
 - Upload local: até 12 MiB, 8 milhões de pixels e 8192 pixels por dimensão.
-- A validação documentada cobre Linux x86_64 e CPU. A CI configurada ainda não tem resultado remoto registrado.
+- A validação documentada cobre Linux x86_64 e CPU. O CI remoto aprovado cobre a suíte sem integrações; a suíte completa local inclui os checkpoints.
 - Licenças do código, bibliotecas, checkpoints e imagens têm escopos distintos. Consulte [avisos de terceiros](THIRD_PARTY_NOTICES.md) antes de redistribuir artefatos ou ampliar o uso.
 
 ## Documentação
@@ -111,6 +113,7 @@ Uma imagem RGB pode ser representada por um tensor `I ∈ ℝ^(H×W×3)`. Um fil
 - [Relatório técnico e acadêmico](docs/12-relatorio-tecnico.md)
 - [Guia de demonstração de 19 minutos](docs/13-guia-demonstracao.md)
 - [Plano de publicação no GitHub](docs/14-publicacao-github.md)
+- [Notas da Release v1.0.0](docs/16-release-v1.0.0.md)
 - [Solução de problemas](docs/15-solucao-problemas.md)
 - [Planejamento](docs/01-planejamento.md) · [Arquitetura](docs/02-arquitetura.md) · [Ambiente](docs/03-configuracao-ambiente.md)
 - [Pixels](docs/04-representacao-digital-imagens.md) · [Convolução](docs/05-convolucao-filtros.md) · [Classificação](docs/06-classificacao-imagens.md)

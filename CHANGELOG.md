@@ -1,5 +1,17 @@
 # Changelog
 
+## Etapa 14.2 — 2026-12-05
+
+- Publicação inicial do código em `https://github.com/budokkan/neurovision-lab`,
+  branch `main`, commit `475a5375b11b4e8547449b91f54d357d1c4541bf`.
+- CI remoto desse commit aprovado: 120 testes em 9,51 s; os 8 testes de
+  integração foram excluídos intencionalmente. Os 128 testes locais, incluindo
+  as integrações, foram aprovados.
+- README atualizado com links e badge, metadados CFF associados ao repositório
+  e notas de release preparadas em `docs/16-release-v1.0.0.md`.
+- A criação/publicação da tag `v1.0.0` e da Release permanece pendente de
+  confirmação remota após a publicação deste commit documental.
+
 ## Etapa 13 — 2026-12-05
 
 - Documentação final para usuário, relatório técnico/acadêmico, demonstração,
