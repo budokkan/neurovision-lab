@@ -193,7 +193,7 @@ def test_classification_module_renders_without_loading_model_and_navigation_work
     assert MODULES[2].status == "Implementado"
     assert MODULES[3].status == "Implementado"
     assert MODULES[4].status == "Implementado"
-    assert MODULES[5].status == "Em desenvolvimento"
+    assert MODULES[5].status == "Implementado"
 
     app_test.session_state["image_classification_tabs"] = "MobileNetV3"
     app_test.run(timeout=30)

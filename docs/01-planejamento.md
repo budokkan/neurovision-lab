@@ -17,8 +17,9 @@ padding/stride, detecção de bordas e mapas de características. A Etapa 08
 implementou classificação com MobileNetV3 Small e pesos pré-treinados oficiais
 ImageNet-1K em CPU. A Etapa 09 implementou o módulo 04 com SSDLite320
 MobileNetV3 Large e pesos COCO_V1 oficiais em CPU. A Etapa 10 implementou o
-módulo 05 com LR-ASPP MobileNetV3 Large e pesos COCO_WITH_VOC_LABELS_V1 em CPU;
-o módulo 06 segue em desenvolvimento.
+módulo 05 com LR-ASPP MobileNetV3 Large e pesos COCO_WITH_VOC_LABELS_V1 em CPU.
+A Etapa 11 implementou o módulo 06 com interpolação tradicional, ESPCN x2,
+comparação visual e avaliação controlada MSE/PSNR em CPU.
 
 ## Módulos previstos
 

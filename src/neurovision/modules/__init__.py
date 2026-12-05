@@ -1,1 +1,1 @@
-"""Páginas e futuras implementações dos módulos educacionais."""
+"""Páginas dos módulos educacionais."""

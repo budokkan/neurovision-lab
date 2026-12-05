@@ -26,12 +26,12 @@ def test_navigation_has_six_distinct_module_pages() -> None:
     assert labels[-1].startswith("06 ·")
 
 
-def test_modules_one_to_five_are_implemented_and_six_is_in_development() -> None:
+def test_all_six_modules_are_implemented() -> None:
     from neurovision.core.config import MODULES
 
     statuses = {module.number: module.status for module in MODULES}
     assert all(statuses[number] == "Implementado" for number in range(1, 6))
-    assert statuses[6] == "Em desenvolvimento"
+    assert statuses[6] == "Implementado"
 
 
 def test_project_structure_and_streamlit_configuration_exist() -> None:
@@ -53,6 +53,8 @@ def test_project_structure_and_streamlit_configuration_exist() -> None:
         "docs/03-configuracao-ambiente.md",
         "docs/07-deteccao-objetos.md",
         "docs/08-segmentacao-imagens.md",
+        "docs/09-super-resolucao.md",
+        "src/neurovision/modules/image_super_resolution.py",
     )
     assert all((ROOT / path).exists() for path in expected_paths)
 

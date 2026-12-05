@@ -1,5 +1,15 @@
 # Changelog
 
+## Etapa 11 — 2026-12-05
+
+- Módulo 06 com interpolação por vizinho mais próximo, bilinear e bicúbica,
+  inferência ESPCN x2 em CPU e demonstração independente de PixelShuffle.
+- Checkpoint ESPCN x2 de 86.446 bytes fixado por URL e SHA-256; preparação
+  offline com download atômico e execução sem rede após o cache.
+- Comparação visual com recorte comum, avaliação controlada MSE/PSNR, limites
+  de memória, exportação CSV e documentação de licença, modelo e pré-processamento.
+- Testes unitários e de integração com inferência real no checkpoint oficial.
+
 ## Etapa 10 — 2026-12-05
 
 - Módulo 05 de segmentação semântica local em CPU com LR-ASPP MobileNetV3 Large

@@ -220,7 +220,7 @@ def test_navigation_marks_modules_one_to_five_as_implemented() -> None:
         "Implementado",
         "Implementado",
         "Implementado",
-        "Em desenvolvimento",
+        "Implementado",
     ]
 
 

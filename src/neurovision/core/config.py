@@ -50,7 +50,10 @@ MODULES = (
         status="Implementado",
     ),
     ModuleInfo(
-        6, "Super-resolução de imagens", "Como estimar detalhes ao ampliar uma imagem."
+        6,
+        "Super-resolução de imagens",
+        "Como interpolação e redes neurais ampliam e estimam detalhes.",
+        status="Implementado",
     ),
 )
 

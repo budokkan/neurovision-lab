@@ -19,6 +19,7 @@ from neurovision.modules import (
     image_detection,
     image_representation,
     image_segmentation,
+    image_super_resolution,
 )
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -81,8 +82,8 @@ def render_home() -> None:
         "de computação gráfica, visão computacional e IA se relacionam. O módulo "
         "01 explora pixels, 02 demonstra convolução e filtros, e 03 usa um "
         "modelo pré-treinado para classificar imagens, 04 localiza objetos com "
-        "SSDLite e 05 classifica pixels com LR-ASPP. O módulo 06 segue em "
-        "desenvolvimento."
+        "SSDLite, 05 classifica pixels com LR-ASPP e 06 compara interpolação "
+        "com super-resolução ESPCN x2."
     )
     st.markdown(
         "**Tecnologias iniciais:** Python 3.12, Streamlit, NumPy, Pillow e OpenCV."
@@ -125,6 +126,9 @@ def main() -> None:
                 return
             if module.number == 5:
                 image_segmentation.render()
+                return
+            if module.number == 6:
+                image_super_resolution.render()
                 return
             render_module_page(module)
             return

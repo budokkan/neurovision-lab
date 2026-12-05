@@ -25,12 +25,18 @@
   interativa do módulo 04.
 - `src/neurovision/modules/image_segmentation.py`: interface didática de
   segmentação, máscaras semânticas e composição gráfica do módulo 05.
+- `src/neurovision/core/super_resolution.py`: interpolação, PixelShuffle,
+  limites de saída e métricas para o módulo 06.
+- `src/neurovision/modules/image_super_resolution.py`: interface de interpolação,
+  inferência ESPCN, região de interesse e experimento controlado.
 - `src/neurovision/services/classification_model.py`: carregamento/cache do
   MobileNetV3 Small e metadados dos pesos oficiais.
 - `src/neurovision/services/detection_model.py`: carregamento independente/cache
   do SSDLite320 MobileNetV3 Large e metadados oficiais COCO.
 - `src/neurovision/services/segmentation_model.py`: carregamento/cache separado
   do LR-ASPP MobileNetV3 Large e pesos oficiais com rótulos Pascal VOC.
+- `src/neurovision/services/super_resolution_model.py`: verificação SHA-256,
+  adaptação protobuf para OpenCV DNN e inferência ESPCN sob demanda em CPU.
 - `scripts/download_models.py`: preparação offline dos checkpoints verificados.
 - `src/neurovision/services/image_loader.py`: validação, orientação EXIF e
   normalização de imagens carregadas ou de demonstração.
