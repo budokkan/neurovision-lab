@@ -7,6 +7,10 @@ Laboratório web interativo e educacional para explorar **Inteligência Artifici
 
 > **Estado:** [Release estável v1.0.0 publicada](https://github.com/budokkan/neurovision-lab/releases/tag/v1.0.0) e marcada como Latest. O repositório é público; `main` e a tag `v1.0.0` apontam para `f200b2d765c49e53c4a227673c3ee915059fe8d0`.
 
+## Interface editorial
+
+![Página inicial do NeuroVision Lab com comparador da escada e mesa de análise](assets/editorial/preview.webp)
+
 ## Objetivos
 
 - Apresentar como imagens digitais são representadas e processadas.
@@ -17,11 +21,11 @@ Laboratório web interativo e educacional para explorar **Inteligência Artifici
 ## Equipe
 
 - Tiago
-- Giovanna
+- Giovanna Duarte — direção visual do front, incluindo a linguagem editorial, tipografia, paleta, composição das páginas e tratamento das imagens.
 - João Pedro — responsabilidade pelo desenvolvimento técnico registrada no projeto.
 - Camila
 
-O repositório não contém um registro verificável da divisão individual das demais contribuições.
+As contribuições individuais de Tiago e Camila ainda não foram detalhadas neste documento.
 
 ## Módulos
 

@@ -1,0 +1,54 @@
+<div id="editorial-lab" class="editorial-lab">
+  <header class="editorial-header">
+    <a class="editorial-wordmark" href="#editorial-lab">NeuroVision Lab</a>
+    <nav aria-label="Página inicial">
+      <a href="#mesa-de-analise">Mesa de análise</a>
+      <a href="#experimentos">Experimentos</a>
+    </nav>
+  </header>
+  <section class="editorial-intro" aria-labelledby="editorial-title">
+    <h1 id="editorial-title">A anatomia de uma imagem</h1>
+    <div>
+      <p>Um laboratório de visão computacional para explorar como imagens são representadas, processadas e interpretadas.</p>
+      <a class="editorial-cta" href="#mesa-de-analise">Abrir o laboratório <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <figure class="editorial-comparator" aria-label="Comparação entre fotografia e contornos">
+    <img id="editorial-photo" src="data:image/jpeg;base64,{{PHOTO}}" alt="Escadaria em espiral com degraus terracota e teto verde-petróleo">
+    <canvas id="editorial-reveal" aria-hidden="true"></canvas>
+    <span class="editorial-image-label">Original</span>
+    <span class="editorial-image-label editorial-result-label" id="editorial-result">Contornos</span>
+    <span class="editorial-divider" aria-hidden="true"><span>‹ ›</span></span>
+    <input id="editorial-split" type="range" min="0" max="100" value="50" aria-label="Divisão entre imagem original e processada">
+  </figure>
+  <section id="mesa-de-analise" aria-labelledby="editorial-analysis-title">
+    <h2 id="editorial-analysis-title" class="editorial-heading">Mesa de análise</h2>
+    <div class="editorial-analysis">
+      <div class="editorial-panel">
+        <h3>Selecionar detalhe</h3>
+        <canvas id="editorial-inspect" tabindex="0" aria-label="Selecione um ponto na foto com um clique ou com as setas do teclado"></canvas>
+        <p class="editorial-help">Clique na foto ou use as setas para mover a seleção.</p>
+      </div>
+      <div class="editorial-panel">
+        <h3>Pixels ampliados</h3>
+        <canvas id="editorial-pixels" width="240" height="240" role="img" aria-label="Amostra ampliada de oito por oito pixels"></canvas>
+        <output id="editorial-coordinate" aria-live="polite"></output>
+      </div>
+      <div class="editorial-panel">
+        <h3>Distribuição de tons</h3>
+        <canvas id="editorial-histogram" width="384" height="132" role="img" aria-label="Histograma de intensidade da imagem processada"></canvas>
+        <div class="editorial-scale" aria-hidden="true"><span>0</span><span>255</span></div>
+        <label for="editorial-mode">Imagem processada</label>
+        <select id="editorial-mode">
+          <option value="edges">Contornos</option>
+          <option value="tone">Contraste e pixelização</option>
+        </select>
+        <label for="editorial-contrast">Contraste</label>
+        <input id="editorial-contrast" type="range" min="50" max="220" value="100">
+        <label for="editorial-block">Pixelização</label>
+        <input id="editorial-block" type="range" min="1" max="28" value="1">
+      </div>
+    </div>
+  </section>
+  <script>{{SCRIPT}}</script>
+</div>
