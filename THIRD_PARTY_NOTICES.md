@@ -60,3 +60,10 @@ opinião jurídica nem autorização universal. O código pode baixar pesos de s
 origens sob demanda; o projeto não declara liberados uso comercial,
 reempacotamento ou redistribuição dos pesos e imagens de treinamento. Reavalie
 os termos de cada fonte e checkpoint antes de ampliar o uso.
+
+## Tipografia da interface
+
+- Instrument Serif, de Rodrigo Fuenzalida e Jordan Egstad, distribuída sob
+  SIL Open Font License 1.1. Consulte [a licença local](assets/fonts/InstrumentSerif-OFL.txt).
+- Instrument Sans, distribuída sob SIL Open Font License 1.1.
+  Consulte [a licença local](assets/fonts/InstrumentSans-OFL.txt).

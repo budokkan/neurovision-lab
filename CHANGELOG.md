@@ -1,5 +1,13 @@
 # Changelog
 
+## Interface editorial — 2026-12-06
+
+- Página inicial e seis experimentos com fundo marfim, tipografia Instrument
+  Serif e Instrument Sans incorporada localmente e índice editorial.
+- Comparador da escada em cores, mesa de análise e navegação entre pranchas.
+- Acabamentos de contraste e movimento com suporte a movimento reduzido.
+- Créditos da direção visual, captura da interface no README e teste do cabeçalho.
+
 ## Etapa 14.3 — 2026-12-05
 
 - Release estável `v1.0.0` publicada como Latest em
@@ -108,4 +116,4 @@
 - Estrutura inicial do pacote e aplicação Streamlit.
 - Página inicial e navegação pelas seis páginas em desenvolvimento.
 - Configuração de dependências com uv, lint, formatação e testes.
-- Documentação inicial, licença MIT e tema escuro.
+- Documentação inicial, licença MIT e primeira configuração visual da interface.

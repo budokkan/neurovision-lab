@@ -74,6 +74,11 @@ def test_streamlit_home_and_module_one_render_without_exceptions() -> None:
     """Home e o módulo 01 devem renderizar e expor a navegação prevista."""
     app_test = AppTest.from_file(str(ROOT / "app.py")).run()
     assert not app_test.exception
+    assert any(
+        '<header class="editorial-header">' in item.proto.body
+        and "NeuroVision Lab" in item.proto.body
+        for item in app_test.get("html")
+    )
     assert len(app_test.radio) == 1
     assert app_test.radio[0].value == "Início"
 
@@ -83,3 +88,8 @@ def test_streamlit_home_and_module_one_render_without_exceptions() -> None:
     assert not app_test.exception
     assert len(app_test.tabs) == 8
     assert "O que é uma imagem digital?" in [item.value for item in app_test.subheader]
+
+    assert any("Prancha 01</p>" in item.proto.body for item in app_test.get("html"))
+    app_test.button(key="next_plate").click().run(timeout=15)
+    assert not app_test.exception
+    assert app_test.title[0].value.startswith("02 ·")
