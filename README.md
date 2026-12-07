@@ -125,6 +125,12 @@ Uma imagem RGB pode ser representada por um tensor `I ∈ ℝ^(H×W×3)`. Um fil
 - [Detecção](docs/07-deteccao-objetos.md) · [Segmentação](docs/08-segmentacao-imagens.md) · [Super-resolução](docs/09-super-resolucao.md)
 - [Auditoria técnica](docs/10-auditoria-homologacao.md) · [Contribuição](CONTRIBUTING.md) · [Avisos de terceiros](THIRD_PARTY_NOTICES.md)
 
+## Slides de explicação da matéria
+
+[Acesse a apresentação interativa do NeuroVision Lab](https://neurovision-drn.pages.dev/).
+
+Material de apoio para acompanhar o seminário e revisar os conceitos de Inteligência Artificial aplicada à Computação Gráfica e à Visão Computacional. A apresentação reúne 20 slides sobre pixels e cores, filtros e convolução, redes neurais, classificação, detecção, segmentação, reconstrução e super-resolução de imagens, além de renderização, NeRF e geração por difusão.
+
 ## Citação e licença
 
 A licença MIT se aplica ao código autoral, conforme [LICENSE](LICENSE). A citação bibliográfica do software está em [CITATION.cff](CITATION.cff). As condições dos modelos e dados devem ser avaliadas separadamente.
