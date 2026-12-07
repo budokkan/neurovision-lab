@@ -24,8 +24,8 @@ Laboratório web interativo e educacional para explorar **Inteligência Artifici
 - Giovanna Duarte — direção visual do front, incluindo a linguagem editorial, tipografia, paleta, composição das páginas e tratamento das imagens.
 - João Pedro — responsabilidade pelo desenvolvimento técnico registrada no projeto.
 - Camila
+- Victor
 
-As contribuições individuais de Tiago e Camila ainda não foram detalhadas neste documento.
 
 ## Módulos
 
